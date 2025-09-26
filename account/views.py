@@ -64,3 +64,19 @@ class LoginViewSet(viewsets.ViewSet):
             path = "api/token/refresh",
             max_age = 7*24*60*60 # 7 days
         )
+
+class LogoutViewSet(viewsets.ViewSet):
+    permission_classes = [IsAuthenticated]
+
+    def create(self, request):
+        refresh_token = request.COOKIES.get("refresh_token")
+        if refresh_token:
+            try:
+                token = RefreshToken(refresh_token)
+                token.blacklist()
+            except Exception:
+                pass
+        logout(request)
+        response = Response({"message": "Logout successful."}, status=status.HTTP_200_OK)
+        response.delete_cookie("refresh_token")
+        return response

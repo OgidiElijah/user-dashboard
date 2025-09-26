@@ -59,6 +59,19 @@ MIDDLEWARE = [
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
 ]
+
+# Custom User model
+AUTH_USER_MODEL = 'account.User'
+
+#rest framework settings
+
+REST_FRAMEWORK = {
+    'DEFAULT_RENDERER_CLASSES': [
+        'rest_framework.renderers.JSONRenderer', 'rest_framework.renderers.BrowsableAPIRenderer'],
+        'DEFAULT_AUTHENTICATION_CLASSES': []
+}
+
+
 cors_allow_all_origins = False
 CORS_ALLOWED_ORIGINS = [
     "http://localhost:3000",
